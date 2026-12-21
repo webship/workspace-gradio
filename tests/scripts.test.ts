@@ -128,7 +128,7 @@ test('the testing hook adds the pack, the tags, an empty users registry, the wai
   const first = bash(`testing_configure_gradio "${p.dir}"`, env);
   assert.strictEqual(first.status, 0, first.stderr + first.stdout);
   const pkg = JSON.parse(fs.readFileSync(path.join(p.dir, 'package.json'), 'utf8'));
-  assert.strictEqual(pkg.devDependencies['@webship-js/gradio-steps'], '^2.0.0');
+  assert.strictEqual(pkg.devDependencies['@webship-js/gradio-steps'], '^2.0.1');
   const cucumber = fs.readFileSync(path.join(p.dir, 'cucumber.js'), 'utf8');
   assert.match(cucumber, /'node_modules\/webship-js\/tests\/step-definitions\/\*\*\/\*\.js',.*\n\s+'node_modules\/@webship-js\/gradio-steps\/tests\/step-definitions\/\*\*\/\*\.js',/, 'the pack after webship-js');
   assert.match(cucumber, /tags: process\.env\.CUCUMBER_TAGS \|\| 'not @wip and not @must-fail',/, 'the assertions that must fail are left out');

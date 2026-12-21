@@ -92,7 +92,7 @@ packages (about 500 MB) live in the project folder (`.uv/`, `.python/`, `.venv/`
 | `features/gradio.feature` | Scenarios for the dashboard's own browser suite |
 
 The test app itself (`app/` of `@webship-js/gradio-steps`) is not copied here: the builder takes it from the step
-pack's package at the release line it pins (`^2.0.0`), so the app the workspace builds is the one the pack's CI proves.
+pack's package at the release line it pins (`^2.0.1`), so the app the workspace builds is the one the pack's CI proves.
 `GRADIO_STEPS_SOURCE=<a package tarball or a checkout of the pack>` takes it from there instead.
 
 The `workspacePlugin` block in `package.json` is the manifest the installer reads.

@@ -26,7 +26,7 @@
 # comes from: the pack's app/ folder, from npm, or from the tarball or folder GRADIO_STEPS_SOURCE
 # names.
 readonly GRADIO_STEPS_PACKAGE='@webship-js/gradio-steps';
-readonly GRADIO_STEPS_VERSION='^2.0.0';
+readonly GRADIO_STEPS_VERSION='^2.0.1';
 
 # The release of the framework an app is made with (the release the step pack was proven on), and the
 # Python uv fetches for it.
