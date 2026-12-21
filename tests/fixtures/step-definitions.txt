@@ -1,4 +1,4 @@
-# @webship-js/gradio-steps 2.0.0 and webship-js 2.0.21 (the pack's step files and webship-js's, as a project installs them)
+# @webship-js/gradio-steps 2.0.1 and webship-js 2.0.22 (the pack's step files and webship-js's, as a project installs them)
 ^"([^"]*)" should be (visible|hidden|attached|focused|enabled|disabled|editable)(?: within (\d+) seconds?)?$
 ^"([^"]*)" should be in the viewport(?: within (\d+) seconds?)?$
 ^"([^"]*)" should contain text "([^"]*)"(?: within (\d+) seconds?)?$
@@ -87,6 +87,7 @@
 ^(I |we )*check the checkbox "([^"]*)"$
 ^(I |we )*choose the radio button "([^"]*)"$
 ^(I |we )*clear the auth state$
+^(I |we )*clear the recorded JavaScript errors$
 ^(I |we )*clear the select "([^"]*)"$
 ^(I |we )*click "([^"]*)" by attr inside the iframe$
 ^(I |we )*click "([^"]*)" inside the iframe$
@@ -107,6 +108,7 @@
 ^(I |we )*download the file from the URL "([^"]*)"$
 ^(I |we )*download the file from the link "([^"]*)"$
 ^(I |we )*drag "([^"]*)" to "([^"]*)"$
+^(I |we )*emulate "([^"]*)"$
 ^(I |we )*fill in "([^"]*)" with "([^"]*)" inside the iframe$
 ^(I |we )*fill in "([^"]*)?" for "([^"]*)?" by( its)*(?: "([^"]*)?")* (attribute|attr)$
 ^(I |we )*fill in "([^"]*)?" for "([^"]*)?"$
@@ -137,6 +139,8 @@
 ^(I |we )*move the pointer to "([^"]*)"$
 ^(I |we )*pause the clock$
 ^(I |we )*press "([^"]*)?" by( its)*(?: "([^"]*)?")* (attribute|attr)$
+^(I |we )*press the (key|keys) "([^"]*)" (\d+) times? on the element "([^"]*)"$
+^(I |we )*press the (key|keys) "([^"]*)" (\d+) times?$
 ^(I |we )*press the key "([^"]*)" on the element "([^"]*)"$
 ^(I |we )*press the key "([^"]*)"$
 ^(I |we )*press the keys "([^"]*)" on the element "([^"]*)"$
@@ -201,6 +205,7 @@
 ^(I |we )*should( not)* see text matching "([^"]*)?"$
 ^(I |we )*start recording network requests$
 ^(I |we )*start video recording$
+^(I |we )*stop emulating media$
 ^(I |we )*stop video recording$
 ^(I |we )*switch to (the )?iframe "([^"]*)"$
 ^(I |we )*switch to iframe with locator "([^"]*)"$
@@ -281,6 +286,7 @@
 ^every image should have an alt attribute$
 ^every item in ("([^"\\]*(\\.[^"\\]*)*)"|'([^'\\]*(\\.[^'\\]*)*)') should have key ("([^"\\]*(\\.[^"\\]*)*)"|'([^'\\]*(\\.[^'\\]*)*)')$
 ^every link should have an accessible name$
+^exactly (\d+) (?:(GET|POST|PUT|PATCH|DELETE|HEAD|OPTIONS) )?requests? to "([^"]*)" should have been made$
 ^local storage is cleared$
 ^no element should have a positive tabindex$
 ^no request to "([^"]*)" should have been made$
@@ -461,4 +467,6 @@
 ^the text ("([^"\\]*(\\.[^"\\]*)*)"|'([^'\\]*(\\.[^'\\]*)*)') should appear after the text ("([^"\\]*(\\.[^"\\]*)*)"|'([^'\\]*(\\.[^'\\]*)*)')$
 ^there should be no JavaScript errors$
 ^there should be no JavaScript warnings$
+^there should be no broken images in "([^"]*)"$
+^there should be no broken images$
 ^user zoom should be allowed$
