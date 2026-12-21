@@ -1,0 +1,110 @@
+{
+  "name": "@webship.co/workspace-gradio",
+  "version": "1.0.0",
+  "description": "Gradio for Webship Workspace: the builder (`cmd-gradio-project.sh`, a Python demo app in containers with its own Python fetched by uv into the project, and with --install the test app of the step pack: a tea shop desk of plain Python functions with every common input, examples, a table, a file upload and download, an echo chat and a slow report with its progress and the queue) and the CLI tool that runs pip, python, a restart and the log in its container in every sites folder, the Gradio step pack wired into the testing setup, and its AI items in their folders: two agents, a skill, a command and two prompts.",
+  "main": "dist/src/index.js",
+  "types": "dist/src/index.d.ts",
+  "license": "ISC",
+  "funding": {
+    "type": "individual",
+    "url": "https://webship.co/sponsor"
+  },
+  "engines": {
+    "node": ">=24"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/webship/workspace-gradio.git"
+  },
+  "files": [
+    "dist/src",
+    "ai",
+    "commands",
+    "features",
+    "scripts",
+    "testing",
+    "README.md",
+    "i18n"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "prepare": "npm run build",
+    "test": "npm run build && node --test dist/tests/*.test.js",
+    "lint": "tsc -p tsconfig.json --noEmit",
+    "i18n": "node ${WORKSPACE_APP:-node_modules/@webship.co/workspace/core/workspace-app}/i18n-extract.mts --dir ."
+  },
+  "workspacePlugin": {
+    "name": "gradio",
+    "label": "Gradio",
+    "summary": "A builder for Python demo apps of the Gradio framework (the test app of its step pack), and the tools of its container",
+    "needs": [
+      [
+        "dev",
+        "test",
+        "sandboxes",
+        "demos"
+      ],
+      "ai-agents",
+      "ai-skills",
+      "ai-commands",
+      "ai-prompts"
+    ],
+    "commands": {
+      "types": [
+        "sites"
+      ],
+      "workspaces": [
+        "dev",
+        "test",
+        "sandboxes",
+        "demos"
+      ],
+      "files": [
+        "commands/cmd-gradio-project.sh",
+        "commands/cmd-tools-gradio-cli.sh"
+      ]
+    },
+    "scripts": {
+      "functions": [
+        "scripts/functions/fun-gradio.sh"
+      ],
+      "args": [
+        "scripts/args/arg-gradio.sh",
+        "scripts/args/arg-gradio-cli.sh"
+      ],
+      "machine": [
+        "testing/site.feature"
+      ]
+    },
+    "ai": {
+      "agents": [
+        "ai/agents/gradio-site-builder.md",
+        "ai/agents/gradio-tester.md"
+      ],
+      "skills": [
+        "ai/skills/gradio-scenarios"
+      ],
+      "commands": [
+        "ai/commands/gradio-test.md"
+      ],
+      "prompts": [
+        "ai/prompts/gradio-build-and-test.md",
+        "ai/prompts/gradio-scenarios-for-an-area.md"
+      ]
+    },
+    "features": [
+      "features/gradio.feature"
+    ],
+    "translations": {
+      "ar": "i18n/ar.json"
+    }
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "@webship.co/workspace-plugin-api": "^1.0.16",
+    "typescript": "^5.9.0"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}
